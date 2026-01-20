@@ -1,4 +1,4 @@
-# AgentSandbox Wiki
+# Documentation
 
 Welcome to the AgentSandbox documentation. This wiki provides comprehensive guides for using and extending AgentSandbox.
 
