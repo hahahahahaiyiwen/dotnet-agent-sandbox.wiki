@@ -288,12 +288,3 @@ REST API endpoints for remote sandbox management:
 | GET | `/api/sandbox/{id}/stats` | Get statistics |
 
 ---
-
-## Additional Resources
-
-- [Filesystem Design](../FILESYSTEM_DESIGN.md)
-- [Sandbox Design](../SANDBOX_DESIGN.md)
-- [Shell Extensions](../SHELL_EXTENSIONS.md)
-- [Agent Skills](../AGENT_SKILLS.md)
-- [Observability](../OBSERVABILITY.md)
-- [agentskills.io Specification](https://agentskills.io/specification)
