@@ -25,7 +25,7 @@ AgentSandbox is an in-memory virtual filesystem and shell for AI agents. It prov
 |---------|-------------|
 | **Virtual Filesystem** | POSIX-like in-memory filesystem |
 | **Shell Emulator** | 20+ Unix-style commands |
-| **Agent Skills** | Mount [agentskills.io](https://agentskills.io) skill packages |
+| **Agent Skills** | Load [agentskills.io](https://agentskills.io) skill packages |
 | **Self-Discovery** | `help` and `-h` flags for agent exploration |
 | **Snapshots** | Save and restore sandbox state |
 | **Extensible** | Add custom shell commands |
@@ -124,7 +124,7 @@ var options = new SandboxOptions
 
 ## Agent Skills
 
-Mount skill packages following the [agentskills.io specification](https://agentskills.io/specification):
+Load skill packages following the [agentskills.io specification](https://agentskills.io/specification):
 
 ```csharp
 var options = new SandboxOptions
@@ -149,27 +149,27 @@ var options = new SandboxOptions
 };
 ```
 
-Skills are mounted at `/.sandbox/skills/{name}/` and can be accessed via:
-- `sandbox.GetMountedSkills()` - List mounted skills
+Skills are loaded at `/.sandbox/skills/{name}/` and can be accessed via:
+- `sandbox.GetLoadedSkills()` - List loaded skills
 - `sandbox.Execute("cat /.sandbox/skills/my-skill/SKILL.md")` - Read skill files
 - `sandbox.Execute("sh /.sandbox/skills/my-skill/scripts/run.sh")` - Run skill scripts
 
 ---
 
-## File Mounting
+## File Importing
 
-Mount external files into the sandbox at initialization:
+Import external files into the sandbox at initialization:
 
 ```csharp
 var options = new SandboxOptions
 {
-    Mounts = [
-        new FileMountOptions 
+    Imports = [
+        new FileImportOptions 
         { 
             Path = "/data", 
             Source = new FileSystemSource("C:/my-data") 
         },
-        new FileMountOptions 
+        new FileImportOptions 
         { 
             Path = "/config", 
             Source = new InMemorySource()
