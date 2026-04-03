@@ -47,6 +47,60 @@ Console.WriteLine(result.Stdout);
 sandbox.RestoreSnapshot(snapshot);
 ```
 
+## Quick Start (Use Extensions as Agent Tools)
+
+```csharp
+using AgentSandbox.Core;
+using AgentSandbox.Core.Importing;
+using AgentSandbox.Core.Skills;
+using AgentSandbox.Extensions;
+using Microsoft.Extensions.AI;
+
+var sandbox = new Sandbox(new SandboxOptions
+{
+    WorkingDirectory = "/workspace",
+    Imports = [
+        new FileImportOptions
+        {
+            Path = "/skills/custom",
+            Source = new InMemorySource()
+                .AddFile("SKILL.md", """
+                    ---
+                    name: custom-skill
+                    description: Create starter project files
+                    ---
+                    # Instructions
+                    Use this skill when scaffolding a new project.
+                    """)
+                .AddFile("scripts/setup.sh", "#!/bin/bash\necho 'setup'")
+        }
+    ],
+    AgentSkills = new AgentSkillOptions
+    {
+        BasePath = "/skills"
+    }
+});
+
+var loadedSkills = sandbox.GetSkills(); // includes "custom-skill"
+
+// Export sandbox operations as AI-callable tools
+var tools = sandbox.GetSandboxFunctions().ToList();
+
+// Example with Microsoft.Extensions.AI chat client
+var response = await chatClient.CompleteAsync(
+    messages: new[] { new ChatMessage(ChatRole.User, "Create src folder and add README.md") },
+    tools: tools);
+
+// You can also expose individual tools if needed
+var bashTool = sandbox.GetBashFunction();        // bash_shell
+var readFileTool = sandbox.GetReadFileFunction(); // read_file
+var writeFileTool = sandbox.GetWriteFileFunction(); // write_file
+var patchTool = sandbox.GetApplyPatchFunction(); // edit_file
+var skillTool = sandbox.GetSkillFunction();      // get_skill
+```
+
+The Extensions package turns sandbox APIs into structured `AIFunction` tools that work with Microsoft.Extensions.AI and Semantic Kernel-compatible tool-calling flows.
+
 ## Concurrency Model (Important)
 
 - A sandbox instance is a **single-owner execution lane**.
